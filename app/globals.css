@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+:root {
+  --green-main: #4ade80;
+  --green-light: #bbf7d0;
+  --green-dark: #16a34a;
+  --sky-main: #7dd3fc;
+  --sky-light: #e0f2fe;
+  --white: #ffffff;
+  --pixel-font: var(--font-pixel), monospace;
+}
+
+body {
+  background: var(--white);
+  color: #1f2937;
+  font-family: var(--pixel-font);
+  overflow-x: hidden;
+}
+
+/* 언더테일 스타일 깜빡이는 커서 */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.blink {
+  animation: blink 1s step-start infinite;
+}
+
+/* 위에서 아래로 날아오는 애니메이션 */
+@keyframes flyIn {
+  from {
+    opacity: 0;
+    transform: translateY(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fly-in {
+  animation: flyIn 0.6s ease-out both;
+}
+
+.fly-in-delay-1 { animation-delay: 0.1s; }
+.fly-in-delay-2 { animation-delay: 0.25s; }
+.fly-in-delay-3 { animation-delay: 0.4s; }
+.fly-in-delay-4 { animation-delay: 0.55s; }
+.fly-in-delay-5 { animation-delay: 0.7s; }
+.fly-in-delay-6 { animation-delay: 0.85s; }
+
+/* 언더테일 하트 픽셀 */
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.pixel-heart {
+  animation: heartbeat 0.8s ease-in-out infinite;
+  display: inline-block;
+  color: #ef4444;
+  filter: drop-shadow(0 0 6px #ef444488);
+}
+
+/* 언더테일 대화창 스타일 */
+.ut-dialog {
+  border: 3px solid #4ade80;
+  background: white;
+  box-shadow: 4px 4px 0px #16a34a;
+  font-family: var(--pixel-font);
+  font-size: 11px;
+  line-height: 2;
+  letter-spacing: 0.05em;
+}
+
+/* 버튼 언더테일 스타일 */
+.ut-button {
+  border: 3px solid #4ade80;
+  background: white;
+  box-shadow: 4px 4px 0px #16a34a;
+  font-family: var(--pixel-font);
+  transition: all 0.1s;
+  cursor: pointer;
+}
+
+.ut-button:hover {
+  background: #bbf7d0;
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #16a34a;
+}
+
+.ut-button:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px #16a34a;
+}
+
+/* 섹션 구분선 */
+.ut-divider {
+  border: none;
+  border-top: 3px solid #4ade80;
+  margin: 2rem 0;
+}
+
+/* 스크롤바 커스텀 */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #f0fdf4; }
+::-webkit-scrollbar-thumb { background: #4ade80; border-radius: 4px; }
